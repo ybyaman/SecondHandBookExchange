@@ -200,7 +200,7 @@ $bookCount = count($myBooks);
                     <div class="tab-pane fade" id="incoming">
                         <?php if(count($incomingOffers) > 0): ?>
                             <?php foreach($incomingOffers as $offer): ?>
-                                <div class="card mb-3 p-3 border-start border-4 <?php echo ($offer['status'] == 'pending') ? 'border-warning' : (($offer['status'] == 'accepted') ? 'border-success' : 'border-danger'); ?>">
+                                <div class="card mb-3 p-3 shadow-sm">
                                     <div class="d-flex align-items-center justify-content-between">
                                         <div class="d-flex align-items-center w-75">
                                             
