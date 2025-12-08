@@ -9,8 +9,8 @@ The application is built using native PHP, MySQL, HTML, and CSS, without the use
 This project is created by the following students:
 
 1. Ahmet Talha Akyol - 230201006
-2. [Student Name] - [Student ID]
-3. [Student Name] - [Student ID]
+2. Yusuf Buğra Yaman   - 230205021
+3. Anıl Güngör - 230205003
 
 ## Project Description (Topic 11)
 
