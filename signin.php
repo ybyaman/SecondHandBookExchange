@@ -17,9 +17,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $sifre = $_POST['sifre'];
     $sifre2 = $_POST['sifre2'];
 
-    if ($sifre !== $sifre2) {
+    // KONTROLLER
+    if (strlen($sifre) < 8) {
+        $error = "Şifre en az 8 karakter olmalıdır!";
+    } elseif ($sifre !== $sifre2) {
         $error = "Şifreler uyuşmuyor!";
     } else {
+        // Şifre uygunsa işle
         $sifre_hash = password_hash($sifre, PASSWORD_DEFAULT);
         $sql = "INSERT INTO users (full_name, username, email, password_hash) VALUES (?, ?, ?, ?)";
         
@@ -28,7 +32,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $stmt->execute([$adsoyad, $kullanici, $email, $sifre_hash]);
             $success = "Kayıt Başarılı! Giriş yapabilirsiniz.";
         } catch (PDOException $e) {
-            $error = "Kayıt hatası: " . $e->getMessage();
+            // E-posta veya kullanıcı adı çakışması hatası olabilir
+            if ($e->getCode() == 23000) {
+                $error = "Bu kullanıcı adı veya e-mail zaten kayıtlı.";
+            } else {
+                $error = "Kayıt hatası oluştu.";
+            }
         }
     }
 }
@@ -102,11 +111,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         </div>
                         <div class="mb-3">
                             <label class="form-label small fw-bold text-muted">ŞİFRE</label>
-                            <input type="password" class="form-control" name="sifre" required>
+                            <input type="password" class="form-control" name="sifre" required minlength="8" placeholder="En az 8 karakter">
                         </div>
                         <div class="mb-4">
                             <label class="form-label small fw-bold text-muted">ŞİFRE (TEKRAR)</label>
-                            <input type="password" class="form-control" name="sifre2" required>
+                            <input type="password" class="form-control" name="sifre2" required minlength="8">
                         </div>
                         <div class="d-grid mb-3">
                             <button type="submit" class="btn btn-brand shadow-sm">Kayıt Ol</button>

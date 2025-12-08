@@ -10,7 +10,7 @@ if (!isset($_SESSION['user_id'])) {
 $user_id = $_SESSION['user_id'];
 $full_name = $_SESSION['user_name'] ?? 'Kullanıcı';
 
-// BİLDİRİM & GÖRÜLDÜ YAPMA
+// BİLDİRİM OKUNDU YAPMA
 $sqlCount = "SELECT COUNT(*) FROM offers WHERE receiver_id = ? AND is_seen = 0";
 $stmtCount = $conn->prepare($sqlCount);
 $stmtCount->execute([$user_id]);
@@ -29,18 +29,38 @@ $stmtUser->execute([$user_id]);
 $currentUser = $stmtUser->fetch(PDO::FETCH_ASSOC);
 $profilePic = !empty($currentUser['profile_pic']) ? $currentUser['profile_pic'] : 'https://via.placeholder.com/150?text=Profil';
 
-// SORGULAR (Kitaplarım, Gelen, Giden)
+// KİTAPLARIM
 $sql = "SELECT * FROM books WHERE user_id = ? ORDER BY id DESC";
 $stmt = $conn->prepare($sql);
 $stmt->execute([$user_id]);
 $myBooks = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-$sqlIncoming = "SELECT offers.*, b1.title as offered_book_title, b1.image_url as offered_book_img, b2.title as requested_book_title, u.full_name as sender_name FROM offers JOIN books b1 ON offers.offered_book_id = b1.id JOIN books b2 ON offers.requested_book_id = b2.id JOIN users u ON offers.sender_id = u.id WHERE offers.receiver_id = ? ORDER BY offers.created_at DESC";
+// GELEN TEKLİFLER (Nakit teklifleri de kapsayacak şekilde LEFT JOIN)
+$sqlIncoming = "SELECT offers.*, 
+                b1.title as offered_book_title, b1.image_url as offered_book_img, 
+                b2.title as requested_book_title, 
+                u.full_name as sender_name 
+                FROM offers 
+                LEFT JOIN books b1 ON offers.offered_book_id = b1.id 
+                JOIN books b2 ON offers.requested_book_id = b2.id 
+                JOIN users u ON offers.sender_id = u.id 
+                WHERE offers.receiver_id = ? 
+                ORDER BY offers.created_at DESC";
 $stmtInc = $conn->prepare($sqlIncoming);
 $stmtInc->execute([$user_id]);
 $incomingOffers = $stmtInc->fetchAll(PDO::FETCH_ASSOC);
 
-$sqlOutgoing = "SELECT offers.*, b1.title as offered_book_title, b2.title as requested_book_title, b2.image_url as requested_book_img, u.full_name as receiver_name FROM offers JOIN books b1 ON offers.offered_book_id = b1.id JOIN books b2 ON offers.requested_book_id = b2.id JOIN users u ON offers.receiver_id = u.id WHERE offers.sender_id = ? ORDER BY offers.created_at DESC";
+// GİDEN TEKLİFLER
+$sqlOutgoing = "SELECT offers.*, 
+                b1.title as offered_book_title, 
+                b2.title as requested_book_title, b2.image_url as requested_book_img, 
+                u.full_name as receiver_name 
+                FROM offers 
+                LEFT JOIN books b1 ON offers.offered_book_id = b1.id 
+                JOIN books b2 ON offers.requested_book_id = b2.id 
+                JOIN users u ON offers.receiver_id = u.id 
+                WHERE offers.sender_id = ? 
+                ORDER BY offers.created_at DESC";
 $stmtOut = $conn->prepare($sqlOutgoing);
 $stmtOut->execute([$user_id]);
 $outgoingOffers = $stmtOut->fetchAll(PDO::FETCH_ASSOC);
@@ -62,10 +82,14 @@ $bookCount = count($myBooks);
         
         /* Navbar */
         .navbar { background-color: #fff !important; box-shadow: 0 1px 4px rgba(0,0,0,0.08); height: 70px; }
+        /* Logo rengini turuncuya zorluyoruz */
         .navbar-brand { color: var(--brand-color) !important; font-weight: 700; font-size: 1.5rem; }
+        
         .nav-link-custom { color: #333; font-weight: 600; text-decoration: none; transition: 0.2s; display: flex; align-items: center; }
         .nav-link-custom:hover { color: var(--brand-color); }
-        .btn-logout { background-color: #fff; color: #dc3545; border: 1px solid #dc3545; border-radius: 50px; padding: 5px 20px; font-weight: 600; text-decoration: none; transition: 0.2s; }
+        
+        /* Çıkış Butonu Stili (Eski hali) */
+        .btn-logout { background-color: #fff; color: #dc3545; border: 1px solid #dc3545; border-radius: 50px; padding: 5px 20px; font-weight: 600; text-decoration: none; transition: 0.2s; display: inline-flex; align-items: center; }
         .btn-logout:hover { background-color: #dc3545; color: #fff; }
 
         /* Profil Kartı */
@@ -85,7 +109,7 @@ $bookCount = count($myBooks);
         .card:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
         .offer-img { width: 60px; height: 80px; object-fit: cover; border-radius: 5px; }
 
-        /* Yeni Kitap Ekle Buton Kartı */
+        /* Yeni Kitap Ekle Buton Kartı (Eski Tasarım) */
         .add-book-card { border: 2px dashed #dee2e6 !important; background-color: #fff; display: flex; align-items: center; justify-content: center; min-height: 100%; text-decoration: none; transition: 0.2s; }
         .add-book-card:hover { border-color: var(--brand-color) !important; color: var(--brand-color) !important; background-color: #fff5f0; }
         .text-brand { color: var(--brand-color); }
@@ -147,7 +171,10 @@ $bookCount = count($myBooks);
                             <?php foreach ($myBooks as $book): ?>
                             <div class="col-md-4 mb-4">
                                 <div class="card h-100 p-3">
-                                    <h5 class="card-title text-dark"><?php echo htmlspecialchars($book['title']); ?></h5>
+                                    <div class="d-flex justify-content-between">
+                                        <h5 class="card-title text-dark"><?php echo htmlspecialchars($book['title']); ?></h5>
+                                        <span class="badge bg-success align-self-start"><?php echo ($book['price'] > 0) ? $book['price'] . ' ₺' : 'Takas'; ?></span>
+                                    </div>
                                     <p class="text-muted small"><?php echo htmlspecialchars($book['author']); ?></p>
                                     <div class="d-flex justify-content-between align-items-center mt-3">
                                         <span class="badge bg-light text-dark border"><?php echo htmlspecialchars($book['book_condition']); ?></span>
@@ -175,20 +202,33 @@ $bookCount = count($myBooks);
                             <?php foreach($incomingOffers as $offer): ?>
                                 <div class="card mb-3 p-3 border-start border-4 <?php echo ($offer['status'] == 'pending') ? 'border-warning' : (($offer['status'] == 'accepted') ? 'border-success' : 'border-danger'); ?>">
                                     <div class="d-flex align-items-center justify-content-between">
-                                        <div class="d-flex align-items-center">
-                                            <div class="me-3 text-center">
-                                                <small class="d-block text-muted" style="font-size: 10px;">VERİLEN</small>
-                                                <?php $img = (!empty($offer['offered_book_img']) && file_exists($offer['offered_book_img'])) ? $offer['offered_book_img'] : 'https://via.placeholder.com/60?text=Kitap'; ?>
-                                                <img src="<?php echo htmlspecialchars($img); ?>" class="offer-img">
+                                        <div class="d-flex align-items-center w-75">
+                                            
+                                            <div class="me-3 text-center" style="min-width: 70px;">
+                                                <small class="d-block text-muted" style="font-size: 10px;">TEKLİF</small>
+                                                <?php if (!empty($offer['offered_book_title'])): ?>
+                                                    <?php $img = (!empty($offer['offered_book_img'])) ? $offer['offered_book_img'] : 'https://via.placeholder.com/60?text=Kitap'; ?>
+                                                    <img src="<?php echo htmlspecialchars($img); ?>" class="offer-img">
+                                                <?php else: ?>
+                                                    <div class="bg-light rounded p-2 text-success fw-bold border">
+                                                        <?php echo $offer['offer_amount']; ?> ₺
+                                                    </div>
+                                                <?php endif; ?>
                                             </div>
+
                                             <div class="me-3"><i class="fas fa-exchange-alt fa-lg text-muted"></i></div>
+                                            
                                             <div class="me-3 text-center">
                                                 <small class="d-block text-muted" style="font-size: 10px;">İSTENEN</small>
                                                 <strong><?php echo htmlspecialchars($offer['requested_book_title']); ?></strong>
                                             </div>
+
                                             <div class="ms-3 ps-3 border-start">
                                                 <h6 class="mb-1 text-brand"><?php echo htmlspecialchars($offer['sender_name']); ?></h6>
                                                 <p class="mb-0 small text-muted">"<?php echo htmlspecialchars($offer['message']); ?>"</p>
+                                                <?php if(empty($offer['offered_book_title'])): ?>
+                                                    <span class="badge bg-info text-dark mt-1">Nakit Alım Teklifi</span>
+                                                <?php endif; ?>
                                             </div>
                                         </div>
                                         <div>
@@ -215,12 +255,21 @@ $bookCount = count($myBooks);
                                 <div class="card mb-3 p-3">
                                     <div class="d-flex align-items-center">
                                         <div class="me-3">
-                                            <?php $img = (!empty($offer['requested_book_img']) && file_exists($offer['requested_book_img'])) ? $offer['requested_book_img'] : 'https://via.placeholder.com/60?text=Kitap'; ?>
+                                            <?php $img = (!empty($offer['requested_book_img'])) ? $offer['requested_book_img'] : 'https://via.placeholder.com/60?text=Kitap'; ?>
                                             <img src="<?php echo htmlspecialchars($img); ?>" class="offer-img">
                                         </div>
                                         <div>
                                             <h6 class="mb-1">İstediğin: <?php echo htmlspecialchars($offer['requested_book_title']); ?></h6>
-                                            <p class="mb-1 small">Teklif Ettiğin: <strong><?php echo htmlspecialchars($offer['offered_book_title']); ?></strong></p>
+                                            <p class="mb-1 small">
+                                                Teklifin: 
+                                                <?php 
+                                                    if (!empty($offer['offered_book_title'])) {
+                                                        echo "<strong>" . htmlspecialchars($offer['offered_book_title']) . " (Kitap)</strong>";
+                                                    } else {
+                                                        echo "<strong class='text-success'>" . $offer['offer_amount'] . " ₺ (Nakit)</strong>";
+                                                    }
+                                                ?>
+                                            </p>
                                             <p class="mb-0 small text-muted">Kime: <?php echo htmlspecialchars($offer['receiver_name']); ?></p>
                                         </div>
                                         <div class="ms-auto">

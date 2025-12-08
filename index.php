@@ -5,8 +5,11 @@ include 'db.php';
 $aranan = "";
 $params = [];
 
-// Temel Sorgu
-$sql = "SELECT books.*, users.full_name, users.username 
+// SORGUCU GÜNCELLEMESİ:
+// "is_sold" adında sanal bir sütun oluşturuyoruz.
+// Eğer bu kitap için 'accepted' (kabul edilmiş) bir teklif varsa is_sold değeri 0'dan büyük olacaktır.
+$sql = "SELECT books.*, users.full_name, users.username,
+        (SELECT COUNT(*) FROM offers WHERE offers.requested_book_id = books.id AND offers.status = 'accepted') AS is_sold
         FROM books 
         JOIN users ON books.user_id = users.id";
 
@@ -136,6 +139,19 @@ try {
             background-color: #e36b09;
             color: white;
             transform: translateY(-1px);
+        }
+
+        .btn-sold {
+            background-color: #6c757d;
+            color: white;
+            font-weight: 600;
+            border-radius: 50px;
+            padding: 8px 25px;
+            border: none;
+            cursor: not-allowed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
         /* Hero Section */
@@ -279,6 +295,10 @@ try {
                                 <span class="badge bg-dark position-absolute top-0 start-0 m-2 bg-opacity-75">
                                     <?php echo htmlspecialchars($kitap['book_condition']); ?>
                                 </span>
+
+                                <span class="badge bg-success position-absolute bottom-0 end-0 m-2 shadow">
+                                    <?php echo ($kitap['price'] > 0) ? number_format($kitap['price'], 2) . ' ₺' : 'Sadece Takas'; ?>
+                                </span>
                             </div>
                             
                             <div class="card-body d-flex flex-column p-3">
@@ -293,9 +313,16 @@ try {
                                     </small>
                                 </div>
                                 
-                                <a href="offer.php?book_id=<?php echo $kitap['id']; ?>" class="btn btn-brand w-100 mt-3 btn-sm">
-                                    Teklif Ver
-                                </a>
+                                <?php if ($kitap['is_sold'] > 0): ?>
+                                    <button class="btn btn-sold w-100 mt-3 btn-sm" disabled>
+                                        <i class="fas fa-check-circle me-1"></i> Satıldı / Takaslandı
+                                    </button>
+                                <?php else: ?>
+                                    <a href="offer.php?book_id=<?php echo $kitap['id']; ?>" class="btn btn-brand w-100 mt-3 btn-sm">
+                                        Teklif Ver / İletişime Geç
+                                    </a>
+                                <?php endif; ?>
+
                             </div>
                         </div>
                     </div>

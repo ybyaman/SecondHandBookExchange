@@ -14,6 +14,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $publisher = $_POST['publisher'];
     $category = $_POST['category'];
     $condition = $_POST['book_condition'];
+    // Fiyatı alıyoruz (Boşsa 0 kaydet)
+    $price = !empty($_POST['price']) ? $_POST['price'] : 0;
     $description = $_POST['description'];
 
     $target_dir = "uploads/";
@@ -27,11 +29,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
 
-    $sql = "INSERT INTO books (user_id, title, author, publisher, category, book_condition, description, image_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+    // SQL Sorgusuna 'price' eklendi
+    $sql = "INSERT INTO books (user_id, title, author, publisher, category, book_condition, price, description, image_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
     try {
         $stmt = $conn->prepare($sql);
-        $stmt->execute([$user_id, $title, $author, $publisher, $category, $condition, $description, $image_url]);
+        $stmt->execute([$user_id, $title, $author, $publisher, $category, $condition, $price, $description, $image_url]);
         echo "<script>alert('Kitap başarıyla eklendi!'); window.location.href='profile.php';</script>";
     } catch (PDOException $e) {
         echo "Hata: " . $e->getMessage();
@@ -53,7 +56,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         .navbar { background-color: #fff !important; box-shadow: 0 1px 4px rgba(0,0,0,0.08); height: 70px; }
         .navbar-brand { color: var(--brand-color) !important; font-weight: 700; font-size: 1.5rem; }
         .nav-link-custom { color: #333; font-weight: 600; text-decoration: none; transition: 0.2s; }
-        .nav-link-custom:hover { color: var(--brand-color); }
         .card { border: none; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
         .card-header { background-color: var(--brand-color); color: white; font-weight: 600; border-radius: 15px 15px 0 0 !important; padding: 20px; text-align: center; }
         .form-control:focus, .form-select:focus { border-color: var(--brand-color); box-shadow: 0 0 0 0.2rem rgba(253, 126, 20, 0.25); }
@@ -99,7 +101,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             </div>
 
                             <div class="row">
-                                <div class="col-md-6 mb-3">
+                                <div class="col-md-4 mb-3">
                                     <label class="form-label fw-bold small text-muted">KATEGORİ</label>
                                     <select class="form-select" name="category">
                                         <option value="Roman">Roman</option>
@@ -109,7 +111,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                         <option value="Diğer">Diğer</option>
                                     </select>
                                 </div>
-                                <div class="col-md-6 mb-3">
+                                <div class="col-md-4 mb-3">
                                     <label class="form-label fw-bold small text-muted">KONDİSYON</label>
                                     <select class="form-select" name="book_condition">
                                         <option value="Yeni Gibi">Yeni Gibi</option>
@@ -117,6 +119,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                         <option value="İyi">İyi</option>
                                         <option value="İdare Eder">İdare Eder</option>
                                     </select>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label fw-bold small text-muted">FİYAT (TL)</label>
+                                    <div class="input-group">
+                                        <input type="number" step="0.01" min="0" class="form-control" name="price" placeholder="0.00" required>
+                                        <span class="input-group-text">₺</span>
+                                    </div>
+                                    <div class="form-text" style="font-size: 11px;">Takas için 0 girebilirsiniz.</div>
                                 </div>
                             </div>
 
@@ -140,6 +150,5 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             </div>
         </div>
     </div>
-
 </body>
 </html>
