@@ -1,0 +1,155 @@
+:root {
+    --brand-color: #fd7e14;
+    --bg-light: #f8f9fa;
+}
+
+body {
+    background-color: var(--bg-light);
+    font-family: 'Poppins', sans-serif;
+    padding-top: 80px;
+    }
+.navbar {
+    background-color: #fff !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    height: 70px;
+}
+
+.navbar-brand {
+    color: var(--brand-color) !important;
+    font-weight: 700;
+    font-size: 1.8rem;
+    letter-spacing: -0.5px;
+}
+
+        /* Arama Çubuğu */
+.search-container {
+    flex-grow: 1;
+    max-width: 600px;
+    margin: 0 20px;
+}
+        
+.search-input-group {
+    background-color: #f1f3f5;
+    border-radius: 50px;
+    padding: 5px 20px;
+    display: flex;
+    align-items: center;
+    border: 1px solid transparent;
+    transition: 0.3s;
+}
+
+.search-input-group:focus-within {
+    background-color: #fff;
+    border-color: #dee2e6;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.search-input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    padding: 8px;
+    outline: none;
+    color: #495057;
+}
+
+.search-btn {
+    border: none;
+    background: transparent;
+    color: #6c757d;
+}
+
+        /* Sağ Butonlar */
+.nav-link-custom {
+    color: #333;
+    font-weight: 600;
+    text-decoration: none;
+    margin-right: 15px;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+}
+        
+.nav-link-custom:hover {
+    color: var(--brand-color);
+}
+
+.btn-brand {
+    background-color: var(--brand-color);
+    color: white;
+    font-weight: 600;
+    border-radius: 50px;
+    padding: 8px 25px;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.2s;
+}
+
+.btn-brand:hover {
+    background-color: #e36b09;
+    color: white;
+    transform: translateY(-1px);
+}
+
+.btn-sold {
+    background-color: #6c757d;
+    color: white;
+    font-weight: 600;
+    border-radius: 50px;
+    padding: 8px 25px;
+    border: none;
+    cursor: not-allowed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+        /* Hero Section */
+.hero-section {
+    background: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.295)), url('kutuphanegorseli.png');
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat;
+    color: black; 
+    padding: 80px 0; 
+    border-radius: 15px; 
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+        /* Kartlar */
+.card {
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    overflow: hidden;
+    background: #fff;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+.card-img-top {
+    height: 240px;
+    object-fit: cover;
+}
+
+.card-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 992px) {
+    .search-container { margin: 10px 0; max-width: 100%; }
+    .navbar { height: auto; padding-bottom: 10px; }
+    body { padding-top: 130px; }
+}

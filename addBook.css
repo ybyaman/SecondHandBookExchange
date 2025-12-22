@@ -1,0 +1,53 @@
+:root {
+    --brand-color: #fd7e14; 
+}
+body { 
+    background-color: #f8f9fa; 
+    font-family: 'Poppins', sans-serif; 
+    padding-top: 80px; 
+}
+.navbar { 
+    background-color: #fff !important; 
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08); 
+    height: 70px; 
+}
+.navbar-brand { 
+    color: var(--brand-color) !important; 
+    font-weight: 700; 
+    font-size: 1.5rem; 
+}
+.nav-link-custom {
+    color: #333; 
+    font-weight: 600; 
+    text-decoration: none; 
+    transition: 0.2s; 
+}
+.card { 
+    border: none; 
+    border-radius: 15px; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); 
+}
+.card-header { 
+    background-color: var(--brand-color); 
+    color: white; 
+    font-weight: 600; 
+    border-radius: 15px 15px 0 0 !important; 
+    padding: 20px; 
+    text-align: center; 
+}
+.form-control:focus, .form-select:focus { 
+    border-color: var(--brand-color); 
+    box-shadow: 0 0 0 0.2rem rgba(253, 126, 20, 0.25); 
+}
+.btn-brand { 
+    background-color: var(--brand-color); 
+    color: white; 
+    font-weight: 600; 
+    border-radius: 8px; 
+    border: none; 
+    padding: 10px; 
+    transition: 0.2s; }
+.btn-brand:hover { 
+    background-color: #e36b09; 
+    color: white; 
+}

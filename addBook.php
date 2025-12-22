@@ -35,7 +35,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     try {
         $stmt = $conn->prepare($sql);
         $stmt->execute([$user_id, $title, $author, $publisher, $category, $condition, $price, $description, $image_url]);
-        echo "<script>alert('Kitap başarıyla eklendi!'); window.location.href='profile.php';</script>";
+        echo "<script>alert('Book added successfully!'); window.location.href='profile.php';</script>";
     } catch (PDOException $e) {
         echo "Hata: " . $e->getMessage();
     }
@@ -46,22 +46,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Kitap Ekle - Kitap Takas</title>
+    <title>Add Book - Book Exchange</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        :root { --brand-color: #fd7e14; }
-        body { background-color: #f8f9fa; font-family: 'Poppins', sans-serif; padding-top: 80px; }
-        .navbar { background-color: #fff !important; box-shadow: 0 1px 4px rgba(0,0,0,0.08); height: 70px; }
-        .navbar-brand { color: var(--brand-color) !important; font-weight: 700; font-size: 1.5rem; }
-        .nav-link-custom { color: #333; font-weight: 600; text-decoration: none; transition: 0.2s; }
-        .card { border: none; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
-        .card-header { background-color: var(--brand-color); color: white; font-weight: 600; border-radius: 15px 15px 0 0 !important; padding: 20px; text-align: center; }
-        .form-control:focus, .form-select:focus { border-color: var(--brand-color); box-shadow: 0 0 0 0.2rem rgba(253, 126, 20, 0.25); }
-        .btn-brand { background-color: var(--brand-color); color: white; font-weight: 600; border-radius: 8px; border: none; padding: 10px; transition: 0.2s; }
-        .btn-brand:hover { background-color: #e36b09; color: white; }
-    </style>
+    <link rel="stylesheet" href="addBook.css">
 </head>
 <body>
 
@@ -69,7 +58,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <div class="container">
             <a class="navbar-brand" href="index.php"><i class="fas fa-book-reader me-2"></i>Kitap Takas</a>
             <div class="ms-auto">
-                <a href="profile.php" class="nav-link-custom"><i class="fas fa-arrow-left me-1"></i> Vazgeç</a>
+                <a href="index.php" class="nav-link-custom"><i class="fas fa-arrow-left me-1"></i> Cancel</a>
             </div>
         </div>
     </nav>
@@ -79,69 +68,69 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <div class="col-md-8">
                 <div class="card mb-5">
                     <div class="card-header">
-                        <h4 class="mb-0">Yeni Kitap Ekle</h4>
+                        <h4 class="mb-0">Add New Book</h4>
                     </div>
                     <div class="card-body p-4">
                         <form method="POST" enctype="multipart/form-data">
                             
                             <div class="mb-3">
-                                <label class="form-label fw-bold small text-muted">KİTAP ADI</label>
+                                <label class="form-label fw-bold small text-muted">BOOK NAME</label>
                                 <input type="text" class="form-control" name="title" required>
                             </div>
 
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label class="form-label fw-bold small text-muted">YAZAR</label>
+                                    <label class="form-label fw-bold small text-muted">AUTHOR</label>
                                     <input type="text" class="form-control" name="author" required>
                                 </div>
                                 <div class="col-md-6 mb-3">
-                                    <label class="form-label fw-bold small text-muted">YAYINEVİ</label>
+                                    <label class="form-label fw-bold small text-muted">PUBLISHER</label>
                                     <input type="text" class="form-control" name="publisher">
                                 </div>
                             </div>
 
                             <div class="row">
                                 <div class="col-md-4 mb-3">
-                                    <label class="form-label fw-bold small text-muted">KATEGORİ</label>
+                                    <label class="form-label fw-bold small text-muted">CATEGORY</label>
                                     <select class="form-select" name="category">
                                         <option value="Roman">Roman</option>
-                                        <option value="Bilim">Bilim</option>
-                                        <option value="Tarih">Tarih</option>
-                                        <option value="Eğitim">Eğitim</option>
-                                        <option value="Diğer">Diğer</option>
+                                        <option value="Bilim">Science</option>
+                                        <option value="Tarih">History</option>.ok
+                                        <option value="Eğitim">Education</option>
+                                        <option value="Diğer">Other</option>
                                     </select>
                                 </div>
                                 <div class="col-md-4 mb-3">
-                                    <label class="form-label fw-bold small text-muted">KONDİSYON</label>
+                                    <label class="form-label fw-bold small text-muted">CONDITION</label>
                                     <select class="form-select" name="book_condition">
-                                        <option value="Yeni Gibi">Yeni Gibi</option>
-                                        <option value="Çok İyi">Çok İyi</option>
+                                        <option value="Yeni Gibi">Like-new</option>
+                                        <option value="Çok İyi">Great</option>
                                         <option value="İyi">İyi</option>
-                                        <option value="İdare Eder">İdare Eder</option>
+                                        <option value="İdare Eder">Tolarable</option>
                                     </select>
                                 </div>
                                 <div class="col-md-4 mb-3">
-                                    <label class="form-label fw-bold small text-muted">FİYAT (TL)</label>
+                                    <label class="form-label fw-bold small text-muted">PRICE (TL)</label>
                                     <div class="input-group">
                                         <input type="number" step="0.01" min="0" class="form-control" name="price" placeholder="0.00" required>
                                         <span class="input-group-text">₺</span>
                                     </div>
-                                    <div class="form-text" style="font-size: 11px;">Takas için 0 girebilirsiniz.</div>
+                                    <div class="form-text" style="font-size: 11px;">You can enter 0 for the trade.</div>
                                 </div>
                             </div>
 
                             <div class="mb-3">
-                                <label class="form-label fw-bold small text-muted">AÇIKLAMA</label>
+                                <label class="form-label fw-bold small text-muted">EXPLANATION</label>
                                 <textarea class="form-control" name="description" rows="3"></textarea>
                             </div>
 
                             <div class="mb-4">
-                                <label class="form-label fw-bold small text-muted">KAPAK FOTOĞRAFI</label>
+                                <label class="form-label fw-bold small text-muted">COVER PHOTO</label>
                                 <input type="file" class="form-control" name="image" accept="image/*">
                             </div>
 
                             <div class="d-grid">
-                                <button type="submit" class="btn btn-brand">Kitabı Kaydet ve Yayınla</button>
+                                <button type="submit" class="btn btn-brand">Save Book and Publish</button>
                             </div>
 
                         </form>

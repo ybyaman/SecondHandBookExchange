@@ -83,18 +83,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        :root { --brand-color: #fd7e14; }
-        body { background-color: #f8f9fa; font-family: 'Poppins', sans-serif; padding-top: 80px; }
-        .navbar { background-color: #fff !important; box-shadow: 0 1px 4px rgba(0,0,0,0.08); height: 70px; }
-        .navbar-brand { color: var(--brand-color) !important; font-weight: 700; font-size: 1.5rem; }
-        .btn-brand { background-color: var(--brand-color); color: white; border: none; padding: 10px 30px; }
-        .btn-brand:hover { background-color: #e36b09; color: white; }
-        
-        /* Tab stilleri */
-        .nav-pills .nav-link.active { background-color: var(--brand-color); }
-        .nav-pills .nav-link { color: #555; font-weight: 600; }
-    </style>
+    <link rel="stylesheet" href="offer.css">
 </head>
 <body>
 
@@ -109,20 +98,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <div class="row justify-content-center">
             <div class="col-lg-10">
                 <div class="card p-4 shadow-sm border-0">
-                    <h3 class="text-center mb-4 fw-bold text-dark">Teklif Oluştur</h3>
+                    <h3 class="text-center mb-4 fw-bold text-dark">Create Offer</h3>
                     
                     <div class="row align-items-start">
                         <div class="col-md-4 text-center border-end">
-                            <h6 class="text-muted fw-bold mb-3">İSTEDİĞİN KİTAP</h6>
+                            <h6 class="text-muted fw-bold mb-3">THE BOOK YOU WANT</h6>
                             <?php $img = !empty($targetBook['image_url']) ? $targetBook['image_url'] : 'https://via.placeholder.com/150'; ?>
                             <img src="<?php echo $img; ?>" class="img-fluid rounded mb-3 shadow-sm" style="height: 200px; object-fit: cover;">
                             <h5 class="fw-bold"><?php echo htmlspecialchars($targetBook['title']); ?></h5>
                             <p class="text-brand fw-bold fs-5"><?php echo ($targetBook['price'] > 0) ? number_format($targetBook['price'], 2) . ' ₺' : 'Takaslık'; ?></p>
-                            <p class="text-muted small">Sahibi: <?php echo htmlspecialchars($targetBook['full_name']); ?></p>
+                            <p class="text-muted small">Owner: <?php echo htmlspecialchars($targetBook['full_name']); ?></p>
                         </div>
 
                         <div class="col-md-8 ps-md-5">
-                            <h6 class="text-muted fw-bold mb-3">SENİN TEKLİFİN</h6>
+                            <h6 class="text-muted fw-bold mb-3">YOUR OFFER</h6>
                             
                             <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
                                 <li class="nav-item" role="presentation">
@@ -140,39 +129,40 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                     
                                     <div class="tab-pane fade show active" id="pills-swap">
                                         <div class="mb-3">
-                                            <label class="form-label small text-muted">HANGİ KİTABINI VERECEKSİN?</label>
+                                            <label class="form-label small text-muted">WHICH BOOK WILL YOU GIVE?</label>
                                             <select class="form-select" name="offered_book_id">
-                                                <option value="" selected disabled>Kitap Seç...</option>
+                                                <option value="" selected disabled>Choose Book...</option>
                                                 <?php foreach ($myBooks as $book): ?>
                                                     <option value="<?php echo $book['id']; ?>"><?php echo htmlspecialchars($book['title']); ?></option>
                                                 <?php endforeach; ?>
                                             </select>
                                             <?php if(count($myBooks) == 0): ?>
-                                                <div class="text-danger small mt-2">Takas edecek kitabın yok. "Satın Alma" sekmesini kullanabilirsin.</div>
+                                                <div class="text-danger small mt-2">You don't have a book to trade. You can use the "Buy" tab.</div>
                                             <?php endif; ?>
                                         </div>
                                     </div>
 
                                     <div class="tab-pane fade" id="pills-cash">
                                         <div class="mb-3">
-                                            <label class="form-label small text-muted">TEKLİF TUTARIN (TL)</label>
+                                            <label class="form-label small text-muted">OFFER AMOUNT (TL)</label>
                                             <div class="input-group">
                                                 <input type="number" step="0.01" class="form-control" name="offer_amount" placeholder="Örn: 100">
                                                 <span class="input-group-text">₺</span>
                                             </div>
-                                            <div class="form-text text-muted">Satıcının istediği fiyat: <b><?php echo ($targetBook['price'] > 0) ? $targetBook['price'] . ' ₺' : 'Belirtilmemiş'; ?></b></div>
+                                            <div class="form-text text-muted">The price the seller is asking: <b><?php echo ($targetBook['price'] > 0) ? $targetBook['price'] . ' ₺' : 'Unspecified:'; ?></b></div>
                                         </div>
                                     </div>
                                 </div>
 
                                 <div class="mb-4 mt-3">
-                                    <label class="form-label small text-muted">MESAJIN / İLETİŞİM BİLGİLERİN</label>
-                                    <textarea class="form-control" name="message" rows="4" placeholder="Merhaba, kitabınla ilgileniyorum. Fiyatta anlaşabilir miyiz? Telefonum: 05..."></textarea>
-                                    <div class="form-text">İletişim bilgilerinizi buraya yazabilirsiniz.</div>
+                                    <label class="form-label small text-muted">MESSAGE / CONTACT INFORMATION</label>
+                                    <textarea class="form-control" name="message" rows="4" placeholder="Hello, I'm interested in your book. Can we agree on the price? My phone number is: 05..."></textarea>
+                                    <div class="form-text">You can enter your contact information here.</div>
                                 </div>
 
                                 <div class="d-grid">
-                                    <button type="submit" class="btn btn-brand">Teklifi Gönder</button>
+                                    
+                                    <button type="submit" class="btn btn-brand">Send Offer</button>
                                 </div>
                             </form>
                         </div>

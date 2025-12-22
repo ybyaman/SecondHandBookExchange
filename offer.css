@@ -1,0 +1,36 @@
+
+:root { 
+    --brand-color: #fd7e14; 
+}
+body { 
+    background-color: #f8f9fa; 
+    font-family: 'Poppins', sans-serif; 
+    padding-top: 80px; 
+}
+.navbar { 
+    background-color: #fff !important; 
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08); 
+    height: 70px; 
+}
+.navbar-brand { 
+    color: var(--brand-color) !important; 
+    font-weight: 700; 
+    font-size: 1.5rem; 
+}
+.btn-brand { 
+    background-color: var(--brand-color); 
+    color: white; border: none; 
+    padding: 10px 30px; 
+}
+.btn-brand:hover { 
+    background-color: #e36b09; 
+    color: white; 
+}
+        
+.nav-pills .nav-link.active { 
+    background-color: var(--brand-color); 
+}
+.nav-pills .nav-link {
+    color: #555; 
+    font-weight: 600; 
+}

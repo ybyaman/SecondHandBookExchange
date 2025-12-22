@@ -1,11 +1,9 @@
 <?php
-// db.php - MySQL Bağlantısı
-// Bu kodda "sqlsrv" kelimesi ASLA geçmemeli!
 
 $host = 'localhost';
-$dbname = 'bookexchange'; // phpMyAdmin'deki ismin aynısı
+$dbname = 'bookexchange'; 
 $username = 'root';
-$password = ''; // XAMPP şifresi boştur
+$password = ''; 
 $charset = 'utf8mb4';
 
 $dsn = "mysql:host=$host;dbname=$dbname;charset=$charset";

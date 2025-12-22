@@ -1,0 +1,87 @@
+/* style.css */
+:root { 
+    --brand-color: #fd7e14; 
+}
+
+body { 
+    background-color: #f8f9fa; 
+    font-family: 'Poppins', sans-serif; 
+    padding-top: 80px; 
+    min-height: 100vh; 
+    display: flex; 
+    flex-direction: column; 
+}
+
+.navbar { 
+    background-color: #fff !important; 
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08); 
+    height: 70px; 
+}
+
+.navbar-brand { 
+    color: var(--brand-color) !important; 
+    font-weight: 700; 
+    font-size: 1.5rem; 
+}
+
+.nav-link-custom { 
+    color: #333; 
+    font-weight: 600; 
+    text-decoration: none; 
+    transition: 0.2s; 
+}
+
+.nav-link-custom:hover { 
+    color: var(--brand-color); 
+}
+
+.main-content { 
+    flex: 1; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    padding: 40px 0; 
+}
+
+.login-card { 
+    border: none; 
+    border-radius: 15px; 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08); 
+    overflow: hidden; 
+    background: #fff; 
+}
+
+.login-header { 
+    background: linear-gradient(135deg, #fd7e14, #ff922b); 
+    color: white; 
+    padding: 30px; 
+    text-align: center; 
+}
+
+.form-control:focus { 
+    border-color: var(--brand-color); 
+    box-shadow: 0 0 0 0.2rem rgba(253, 126, 20, 0.25); 
+}
+
+.btn-brand { 
+    background-color: var(--brand-color); 
+    color: white; 
+    font-weight: 600; 
+    padding: 10px; 
+    border-radius: 8px; 
+    border: none; 
+    width: 100%; 
+    transition: 0.2s; 
+}
+
+.btn-brand:hover { 
+    background-color: #e36b09; 
+    color: white; 
+    transform: translateY(-1px); 
+}
+
+.text-brand { 
+    color: var(--brand-color); 
+    text-decoration: none; 
+    font-weight: 600; 
+}

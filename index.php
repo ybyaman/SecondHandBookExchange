@@ -42,166 +42,7 @@ try {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --brand-color: #fd7e14;
-            --bg-light: #f8f9fa;
-        }
-
-        body {
-            background-color: var(--bg-light);
-            font-family: 'Poppins', sans-serif;
-            padding-top: 80px;
-        }
-
-        /* --- NAVBAR --- */
-        .navbar {
-            background-color: #fff !important;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-            height: 70px;
-        }
-
-        .navbar-brand {
-            color: var(--brand-color) !important;
-            font-weight: 700;
-            font-size: 1.8rem;
-            letter-spacing: -0.5px;
-        }
-
-        /* Arama Çubuğu */
-        .search-container {
-            flex-grow: 1;
-            max-width: 600px;
-            margin: 0 20px;
-        }
-        
-        .search-input-group {
-            background-color: #f1f3f5;
-            border-radius: 50px;
-            padding: 5px 20px;
-            display: flex;
-            align-items: center;
-            border: 1px solid transparent;
-            transition: 0.3s;
-        }
-
-        .search-input-group:focus-within {
-            background-color: #fff;
-            border-color: #dee2e6;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-
-        .search-input {
-            border: none;
-            background: transparent;
-            width: 100%;
-            padding: 8px;
-            outline: none;
-            color: #495057;
-        }
-
-        .search-btn {
-            border: none;
-            background: transparent;
-            color: #6c757d;
-        }
-
-        /* Sağ Butonlar */
-        .nav-link-custom {
-            color: #333;
-            font-weight: 600;
-            text-decoration: none;
-            margin-right: 15px;
-            transition: 0.2s;
-            display: flex;
-            align-items: center;
-        }
-        
-        .nav-link-custom:hover {
-            color: var(--brand-color);
-        }
-
-        .btn-brand {
-            background-color: var(--brand-color);
-            color: white;
-            font-weight: 600;
-            border-radius: 50px;
-            padding: 8px 25px;
-            border: none;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: 0.2s;
-        }
-
-        .btn-brand:hover {
-            background-color: #e36b09;
-            color: white;
-            transform: translateY(-1px);
-        }
-
-        .btn-sold {
-            background-color: #6c757d;
-            color: white;
-            font-weight: 600;
-            border-radius: 50px;
-            padding: 8px 25px;
-            border: none;
-            cursor: not-allowed;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        /* Hero Section */
-        .hero-section {
-            background: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.295)), url('kutuphanegorseli.png');
-            background-size: cover; 
-            background-position: center; 
-            background-repeat: no-repeat;
-            color: black; 
-            padding: 80px 0; 
-            border-radius: 15px; 
-            margin-bottom: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-            text-align: center;
-        }
-
-        /* Kartlar */
-        .card {
-            border: none;
-            border-radius: 12px;
-            transition: transform 0.2s, box-shadow 0.2s;
-            overflow: hidden;
-            background: #fff;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
-        }
-
-        .card-img-top {
-            height: 240px;
-            object-fit: cover;
-        }
-
-        .card-title {
-            font-weight: 600;
-            font-size: 1.1rem;
-            margin-bottom: 5px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        @media (max-width: 992px) {
-            .search-container { margin: 10px 0; max-width: 100%; }
-            .navbar { height: auto; padding-bottom: 10px; }
-            body { padding-top: 130px; }
-        }
-    </style>
+    <link rel="stylesheet" href="index.css">
 </head>
 <body>
 
@@ -222,7 +63,7 @@ try {
                         <div class="search-input-group">
                             <button type="submit" class="search-btn"><i class="fas fa-search"></i></button>
                             <input type="text" name="search" class="search-input" 
-                                   placeholder="Kitap, yazar veya kategori ara..." 
+                                   placeholder="Search by book, author, or category..." 
                                    value="<?php echo $aranan; ?>">
                         </div>
                     </form>
@@ -232,14 +73,14 @@ try {
                     
                     <?php if(isset($_SESSION['user_id'])): ?>
                         <a href="profile.php" class="nav-link-custom me-3">
-                            <i class="fas fa-user-circle fa-lg me-2"></i> Profilim
+                            <i class="fas fa-user-circle fa-lg me-2"></i> My Profile
                         </a>
                     <?php else: ?>
-                        <a href="login.php" class="nav-link-custom">Giriş Yap</a>
+                        <a href="login.php" class="nav-link-custom">Log In</a>
                     <?php endif; ?>
 
                     <a href="<?php echo isset($_SESSION['user_id']) ? 'addBook.php' : 'login.php'; ?>" class="btn btn-brand">
-                        <i class="fas fa-camera"></i> Kitap Ekle
+                        <i class="fas fa-camera"></i> Add Book
                     </a>
 
                 </div>
@@ -251,13 +92,13 @@ try {
         
         <?php if(empty($aranan)): ?>
         <div class="hero-section">
-            <h1 class="display-4 fw-bold">Kitapların Rafında Tozlanmasın!</h1>
-            <p class="lead opacity-75"><b>Okuduğun kitapları paylaş, yenilerine ücretsiz sahip ol.</b></p>
+            <h1 class="display-4 fw-bold">Don't let the books gather dust on the shelf!</h1>
+            <p class="lead opacity-75"><b>Share the books you've read and get new ones for free!</b></p>
             <div class="mt-4">
                 <?php if(isset($_SESSION['user_id'])): ?>
-                    <a href="addBook.php" class="btn btn-warning btn-lg px-5 fw-bold">Hemen Başla</a>
+                    <a href="addBook.php" class="btn btn-warning btn-lg px-5 fw-bold">Start Now!</a>
                 <?php else: ?>
-                    <a href="login.php" class="btn btn-warning btn-lg px-5 fw-bold">Hemen Başla</a>
+                    <a href="login.php" class="btn btn-warning btn-lg px-5 fw-bold">Start Now!</a>
                 <?php endif; ?>
             </div>
         </div>
@@ -268,12 +109,12 @@ try {
                 <?php if(!empty($aranan)): ?>
                     <i class="fas fa-search me-2 text-warning"></i>"<?php echo $aranan; ?>" sonuçları
                 <?php else: ?>
-                    <i class="fas fa-fire me-2 text-warning"></i>Vitrin İlanları
+                    <i class="fas fa-fire me-2 text-warning"></i>Showcase Ads
                 <?php endif; ?>
             </h4>
             
             <?php if(!empty($aranan)): ?>
-                <a href="index.php" class="btn btn-sm btn-outline-secondary rounded-pill px-3">Filtreyi Temizle</a>
+                <a href="index.php" class="btn btn-sm btn-outline-secondary rounded-pill px-3">Clean Filter</a>
             <?php endif; ?>
         </div>
         
@@ -315,11 +156,11 @@ try {
                                 
                                 <?php if ($kitap['is_sold'] > 0): ?>
                                     <button class="btn btn-sold w-100 mt-3 btn-sm" disabled>
-                                        <i class="fas fa-check-circle me-1"></i> Satıldı / Takaslandı
+                                        <i class="fas fa-check-circle me-1"></i> Sold
                                     </button>
                                 <?php else: ?>
                                     <a href="offer.php?book_id=<?php echo $kitap['id']; ?>" class="btn btn-brand w-100 mt-3 btn-sm">
-                                        Teklif Ver / İletişime Geç
+                                        Offer / Contact
                                     </a>
                                 <?php endif; ?>
 
@@ -331,9 +172,9 @@ try {
                 <div class="col-12">
                     <div class="alert alert-light text-center py-5 border rounded-3">
                         <i class="fas fa-search fa-3x text-muted mb-3"></i>
-                        <h5>Sonuç Bulunamadı</h5>
-                        <p class="text-muted">Aradığınız kriterlere uygun kitap şu an mevcut değil.</p>
-                        <a href="index.php" class="btn btn-outline-warning text-dark rounded-pill">Tüm Kitapları Gör</a>
+                        <h5>No Results Found</h5>
+                        <p class="text-muted">There are no books matching your criteria at the moment.</p>
+                        <a href="index.php" class="btn btn-outline-warning text-dark rounded-pill">See All Books</a>
                     </div>
                 </div>
             <?php endif; ?>
