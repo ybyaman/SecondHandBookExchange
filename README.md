@@ -14,7 +14,7 @@ This project is created by the following students:
 
 ## Project Description (Topic 11)
 
-This system addresses Topic 11: Second-Hand Book Exchange Platform. It provides a digital marketplace where users can upload book details, search for materials, and negotiate trades or sales.
+This system addresses Topic 11: Second-Hand Book Exchange Platform. It provides a digital marketplace where users can upload book details, search for materials.
 
 ### Core Functionality & Course Constraints
 
@@ -28,8 +28,9 @@ This system addresses Topic 11: Second-Hand Book Exchange Platform. It provides 
 - Profile System: Users can manage their inventory and view incoming/outgoing offers.
 - Book Management: Users can add books with details (Title, Author, Category, Condition, Price, Image) and delete their own listings.
 - Search Mechanism: A search bar allows filtering books by title or author.
-- Offer System: Users can propose a "Book Swap" (offering their own book) or a "Cash Purchase".
+- Offer System: Users can propose a "Book Trade" (offering their own book) or a "Cash Purchase".
 - Transaction Status: Offers have states (Pending, Accepted, Rejected). Accepted offers lock the item preventing double-spending.
+- Admin Panel: Manage book and access statistics
 
 ## Technical Stack
 
@@ -45,5 +46,5 @@ Since this project runs on a local machine, please follow these steps to initial
 1. Copy the project folder to your server's root directory (e.g., htdocs).
 2. Open phpMyAdmin and create a new database named "bookexchange".
 3. Import the "bookexchange.sql" file into this database.
-4. Update "db.php" if your database credentials differ from the default (root/empty).
+4. Update "db.php" if your database credentials different from the default (root/empty).
 5. Open your browser and navigate to the project folder (e.g., localhost/book-exchange).
