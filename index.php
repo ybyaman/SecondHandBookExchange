@@ -63,8 +63,8 @@ try {
                         <div class="search-input-group">
                             <button type="submit" class="search-btn"><i class="fas fa-search"></i></button>
                             <input type="text" name="search" class="search-input" 
-                                   placeholder="Search by book, author, or category..." 
-                                   value="<?php echo $aranan; ?>">
+                                placeholder="Search by book, author, or category..." 
+                                value="<?php echo $aranan; ?>">
                         </div>
                     </form>
                 </div>
@@ -107,9 +107,9 @@ try {
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h4 class="fw-bold text-dark">
                 <?php if(!empty($aranan)): ?>
-                    <i class="fas fa-search me-2 text-warning"></i>"<?php echo $aranan; ?>" sonuçları
+                    <i class="fas fa-search me-2 text-warning"></i>"<?php echo $aranan; ?>" results
                 <?php else: ?>
-                    <i class="fas fa-fire me-2 text-warning"></i>Showcase Ads
+                    <i class="fas fa-fire me-2 text-warning"></i>Showcase Posts
                 <?php endif; ?>
             </h4>
             
@@ -129,16 +129,16 @@ try {
                             ?>
                             <div style="position: relative;">
                                 <img src="<?php echo htmlspecialchars($resimYolu); ?>" 
-                                     class="card-img-top" 
-                                     alt="Kitap"
-                                     onerror="this.onerror=null;this.src='https://via.placeholder.com/250x350?text=Resim+Yok';">
+                                    class="card-img-top" 
+                                    alt="Kitap"
+                                    onerror="this.onerror=null;this.src='https://via.placeholder.com/250x350?text=Resim+Yok';">
                                 
                                 <span class="badge bg-dark position-absolute top-0 start-0 m-2 bg-opacity-75">
                                     <?php echo htmlspecialchars($kitap['book_condition']); ?>
                                 </span>
 
                                 <span class="badge bg-success position-absolute bottom-0 end-0 m-2 shadow">
-                                    <?php echo ($kitap['price'] > 0) ? number_format($kitap['price'], 2) . ' ₺' : 'Sadece Takas'; ?>
+                                    <?php echo ($kitap['price'] > 0) ? number_format($kitap['price'], 2) . ' ₺' : 'Trade Only'; ?>
                                 </span>
                             </div>
                             
@@ -163,7 +163,6 @@ try {
                                         Offer / Contact
                                     </a>
                                 <?php endif; ?>
-
                             </div>
                         </div>
                     </div>

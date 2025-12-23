@@ -10,12 +10,18 @@ if (!isset($_SESSION['user_id'])) {
 $user_id = $_SESSION['user_id'];
 $full_name = $_SESSION['user_name'] ?? 'Kullanıcı';
 
+// CHECK IF USER IS ADMIN
+$sqlAdmin = "SELECT * FROM users WHERE id = ? AND role = 'admin'";
+$stmtAdmin = $conn->prepare($sqlAdmin);
+$stmtAdmin->execute([$user_id]);
+$isAdmin = $stmtAdmin->fetch(PDO::FETCH_ASSOC) ? true : false;
+
 // BİLDİRİM OKUNDU YAPMA
 $sqlCount = "SELECT COUNT(*) FROM offers WHERE receiver_id = ? AND is_seen = 0";
 $stmtCount = $conn->prepare($sqlCount);
 $stmtCount->execute([$user_id]);
 $newOfferCount = $stmtCount->fetchColumn();
-
+//offer varsa bildirim ekle
 if ($newOfferCount > 0) {
     $sqlUpdate = "UPDATE offers SET is_seen = 1 WHERE receiver_id = ?";
     $stmtUpdate = $conn->prepare($sqlUpdate);
@@ -35,7 +41,7 @@ $stmt = $conn->prepare($sql);
 $stmt->execute([$user_id]);
 $myBooks = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// GELEN TEKLİFLER (Nakit teklifleri de kapsayacak şekilde LEFT JOIN)
+// GELEN TEKLİFLER
 $sqlIncoming = "SELECT offers.*, 
                 b1.title as offered_book_title, b1.image_url as offered_book_img, 
                 b2.title as requested_book_title, 
@@ -67,7 +73,6 @@ $outgoingOffers = $stmtOut->fetchAll(PDO::FETCH_ASSOC);
 
 $bookCount = count($myBooks);
 ?>
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -84,6 +89,11 @@ $bookCount = count($myBooks);
         <div class="container">
             <a class="navbar-brand" href="index.php"><i class="fas fa-book-reader me-2"></i>Kitap Takas</a>
             <div class="d-flex align-items-center ms-auto gap-3">
+                <?php if($isAdmin): ?>
+                    <a href="admin.php" class="btn btn-admin">
+                        <i class="fas fa-shield-alt"></i> Admin Panel
+                    </a>
+                <?php endif; ?>
                 <a href="index.php" class="nav-link-custom"><i class="fas fa-home fa-lg"></i></a>
                 <a href="logout.php" class="btn-logout"><i class="fas fa-sign-out-alt me-1"></i></a>
             </div>
@@ -105,13 +115,13 @@ $bookCount = count($myBooks);
                     </div>
                     <div>
                         <h2 class="mb-0 fw-bold text-dark"><?php echo htmlspecialchars($full_name); ?></h2>
-                        <p class="text-muted mb-2">Kitap Sever</p>
+                        <p class="text-muted mb-2"></p>
                         <span class="badge bg-warning text-dark p-2 rounded-pill"><i class="fas fa-book me-1"></i> <?php echo $bookCount; ?> Book</span>
                     </div>
                 </div>
             </div>
         </div>
- 
+
         <div class="row justify-content-center">
             <div class="col-md-10">
                 <ul class="nav nav-tabs mb-4" id="myTab" role="tablist">
@@ -126,7 +136,7 @@ $bookCount = count($myBooks);
                     </li>
                     <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#outgoing">Outgoing Offers</button></li>
                 </ul>
- 
+
                 <div class="tab-content">
                     
                     <div class="tab-pane fade show active" id="books">
@@ -196,8 +206,8 @@ $bookCount = count($myBooks);
                                         </div>
                                         <div>
                                             <?php if ($offer['status'] == 'pending'): ?>
-                                                <a href="handleOffer.php?id=<?php echo $offer['id']; ?>&action=accept" class="btn btn-success btn-sm rounded-pill me-1"><i class="fas fa-check"></i> Kabul</a>
-                                                <a href="handleOffer.php?id=<?php echo $offer['id']; ?>&action=reject" class="btn btn-danger btn-sm rounded-pill"><i class="fas fa-times"></i> Reddet</a>
+                                                <a href="handleOffer.php?id=<?php echo $offer['id']; ?>&action=accept" class="btn btn-success btn-sm rounded-pill me-1"><i class="fas fa-check"></i> Accept</a>
+                                                <a href="handleOffer.php?id=<?php echo $offer['id']; ?>&action=reject" class="btn btn-danger btn-sm rounded-pill"><i class="fas fa-times"></i> Reject</a>
                                             <?php elseif ($offer['status'] == 'accepted'): ?>
                                                 <span class="badge bg-success rounded-pill">Accepted</span>
                                             <?php else: ?>
@@ -222,18 +232,18 @@ $bookCount = count($myBooks);
                                             <img src="<?php echo htmlspecialchars($img); ?>" class="offer-img">
                                         </div>
                                         <div>
-                                            <h6 class="mb-1">İstediğin: <?php echo htmlspecialchars($offer['requested_book_title']); ?></h6>
+                                            <h6 class="mb-1">Requested: <?php echo htmlspecialchars($offer['requested_book_title']); ?></h6>
                                             <p class="mb-1 small">
-                                                Teklifin: 
+                                                Your offer: 
                                                 <?php 
                                                     if (!empty($offer['offered_book_title'])) {
-                                                        echo "<strong>" . htmlspecialchars($offer['offered_book_title']) . " (Kitap)</strong>";
+                                                        echo "<strong>" . htmlspecialchars($offer['offered_book_title']) . " (Book)</strong>";
                                                     } else {
-                                                        echo "<strong class='text-success'>" . $offer['offer_amount'] . " ₺ (Nakit)</strong>";
+                                                        echo "<strong class='text-success'>" . $offer['offer_amount'] . " ₺ (Cash)</strong>";
                                                     }
                                                 ?>
                                             </p>
-                                            <p class="mb-0 small text-muted">Kime: <?php echo htmlspecialchars($offer['receiver_name']); ?></p>
+                                            <p class="mb-0 small text-muted">To: <?php echo htmlspecialchars($offer['receiver_name']); ?></p>
                                         </div>
                                         <div class="ms-auto">
                                             <?php if ($offer['status'] == 'pending'): ?>

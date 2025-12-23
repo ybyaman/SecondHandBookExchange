@@ -12,7 +12,7 @@ try {
     $conn = new PDO($dsn, $username, $password);
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $conn->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-    // echo "Bağlantı Başarılı!"; // Test bitince bu satırı silebilirsiniz
+    // echo "Bağlantı Başarılı!"; 
 } catch (PDOException $e) {
     // Türkçe karakter sorunu olmasın diye:
     header('Content-Type: text/html; charset=utf-8');

@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_FILES['profile_pic'])) {
 
     // Hata kontrolü
     if ($file['error'] != 0) {
-        echo "<script>alert('Dosya yüklenirken hata oluştu.'); window.location.href='profile.php';</script>";
+        echo "<script>alert('Error.'); window.location.href='profile.php';</script>";
         exit();
     }
 
@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_FILES['profile_pic'])) {
     $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
     
     if (!in_array($ext, $allowed)) {
-        echo "<script>alert('Sadece JPG, PNG ve GIF yüklenebilir.'); window.location.href='profile.php';</script>";
+        echo "<script>alert('Just JPG, PNG ve GIF files.'); window.location.href='profile.php';</script>";
         exit();
     }
 
@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_FILES['profile_pic'])) {
         
         header("Location: profile.php");
     } else {
-        echo "<script>alert('Dosya kaydedilemedi.'); window.location.href='profile.php';</script>";
+        echo "<script>alert('Error.'); window.location.href='profile.php';</script>";
     }
 }
 ?>

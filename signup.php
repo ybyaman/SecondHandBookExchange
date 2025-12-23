@@ -67,8 +67,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <div class="card register-card">
                 <div class="register-header">
                     <i class="fas fa-user-plus fa-4x mb-3"></i>
-                    <h4>Create New Membership</h4>
-                    <p class="mb-0 opacity-75">Join the world of book swapping!</p>
+                    <h4>Create New Account</h4>
+                    <p class="mb-0 opacity-75">Join the world of book trading!</p>
                 </div>
                 <div class="card-body p-4">
                     
@@ -97,7 +97,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         </div>
                         <div class="mb-3">
                             <label class="form-label small fw-bold text-muted">PASSWORD</label>
-                            <input type="password" class="form-control" name="sifre" required minlength="8" placeholder="En az 8 karakter">
+                            <input type="password" class="form-control" name="sifre" required minlength="8" placeholder=" At least 8 character">
                         </div>
                         <div class="mb-4">
                             <label class="form-label small fw-bold text-muted">PASSWORD (AGAIN)</label>
@@ -107,7 +107,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             <button type="submit" class="btn btn-brand shadow-sm">Sign Up</button>
                         </div>
                         <div class="text-center">
-                            <span class="text-muted">Do you already have an account?</span>
+                            <span class="text-muted">Already registered?</span>
                             <a href="login.php" class="text-brand">Log In</a>
                         </div>
                     </form>

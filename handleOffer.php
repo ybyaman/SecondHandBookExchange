@@ -7,7 +7,7 @@ if (!isset($_SESSION['user_id'])) {
     header("Location: login.html");
     exit();
 }
-
+//TAKAS KABUL, RET, SİL (ACTION)
 if (isset($_GET['id']) && isset($_GET['action'])) {
     $offer_id = $_GET['id'];
     $action = $_GET['action'];

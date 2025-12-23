@@ -1,7 +1,7 @@
 <?php
 session_start();
 include 'db.php';
-
+//GİRİŞ YAPILDI MI
 if (!isset($_SESSION['user_id'])) {
     echo "<script>alert('Önce giriş yapmalısınız.'); window.location.href='login.php';</script>";
     exit();
@@ -34,7 +34,7 @@ $stmtTarget = $conn->prepare($sqlTarget);
 $stmtTarget->execute([$requested_book_id]);
 $targetBook = $stmtTarget->fetch(PDO::FETCH_ASSOC);
 
-if (!$targetBook) { die("Kitap bulunamadı."); }
+if (!$targetBook) { die("Book not found."); }
 if ($targetBook['owner_id'] == $my_id) { echo "<script>alert('Kendi kitabına teklif veremezsin!'); window.location.href='index.php';</script>"; exit(); }
 
 // Benim Kitaplarım
@@ -53,7 +53,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if ($offer_type == 'swap') {
         if (empty($_POST['offered_book_id'])) {
-            echo "<script>alert('Lütfen takas edilecek bir kitap seçin.');</script>";
+            echo "<script>alert('Choose book to trade.');</script>";
         } else {
             $offered_book_id = $_POST['offered_book_id'];
         }
@@ -67,7 +67,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         try {
             $stmtInsert = $conn->prepare($sqlInsert);
             $stmtInsert->execute([$my_id, $receiver_id, $requested_book_id, $offered_book_id, $offer_amount, $message]);
-            echo "<script>alert('Teklifiniz ve mesajınız iletildi!'); window.location.href='profile.php';</script>";
+            echo "<script>alert('Your request is sent!'); window.location.href='profile.php';</script>";
         } catch (PDOException $e) {
             echo "Hata: " . $e->getMessage();
         }
@@ -90,7 +90,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
             <a class="navbar-brand" href="index.php"><i class="fas fa-book-reader me-2"></i>Kitap Takas</a>
-            <div class="ms-auto"><a href="index.php" class="nav-link text-dark fw-bold">Vazgeç</a></div>
+            <div class="ms-auto"><a href="index.php" class="nav-link text-dark fw-bold">Cancel</a></div>
         </div>
     </nav>
 
@@ -115,10 +115,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             
                             <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
                                 <li class="nav-item" role="presentation">
-                                    <button class="nav-link active" id="pills-swap-tab" data-bs-toggle="pill" data-bs-target="#pills-swap" type="button" onclick="setType('swap')"><i class="fas fa-exchange-alt me-2"></i>Kitap Takası</button>
+                                    <button class="nav-link active" id="pills-swap-tab" data-bs-toggle="pill" data-bs-target="#pills-swap" type="button" onclick="setType('swap')"><i class="fas fa-exchange-alt me-2"></i>Book Trade</button>
                                 </li>
                                 <li class="nav-item" role="presentation">
-                                    <button class="nav-link" id="pills-cash-tab" data-bs-toggle="pill" data-bs-target="#pills-cash" type="button" onclick="setType('cash')"><i class="fas fa-lira-sign me-2"></i>Satın Alma / Nakit</button>
+                                    <button class="nav-link" id="pills-cash-tab" data-bs-toggle="pill" data-bs-target="#pills-cash" type="button" onclick="setType('cash')"><i class="fas fa-lira-sign me-2"></i>Cash</button>
                                 </li>
                             </ul>
 

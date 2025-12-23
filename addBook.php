@@ -6,7 +6,7 @@ if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
     exit();
 }
-
+//GET INFORMATIONS
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $user_id = $_SESSION['user_id'];
     $title = $_POST['title'];
@@ -14,13 +14,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $publisher = $_POST['publisher'];
     $category = $_POST['category'];
     $condition = $_POST['book_condition'];
+
     // Fiyatı alıyoruz (Boşsa 0 kaydet)
     $price = !empty($_POST['price']) ? $_POST['price'] : 0;
     $description = $_POST['description'];
 
     $target_dir = "uploads/";
     if (!file_exists($target_dir)) { mkdir($target_dir, 0777, true); }
-
+    //hata yoksa görseli ilgili satıra kaydet
     $image_url = "";
     if (isset($_FILES["image"]) && $_FILES["image"]["error"] == 0) {
         $target_file = $target_dir . basename($_FILES["image"]["name"]);
@@ -28,10 +29,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $image_url = $target_file;
         }
     }
-
-    // SQL Sorgusuna 'price' eklendi
     $sql = "INSERT INTO books (user_id, title, author, publisher, category, book_condition, price, description, image_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
-
+    //KİTAP EKLENDİ Mİ?
     try {
         $stmt = $conn->prepare($sql);
         $stmt->execute([$user_id, $title, $author, $publisher, $category, $condition, $price, $description, $image_url]);
@@ -103,10 +102,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                 <div class="col-md-4 mb-3">
                                     <label class="form-label fw-bold small text-muted">CONDITION</label>
                                     <select class="form-select" name="book_condition">
-                                        <option value="Yeni Gibi">Like-new</option>
-                                        <option value="Çok İyi">Great</option>
-                                        <option value="İyi">İyi</option>
-                                        <option value="İdare Eder">Tolarable</option>
+                                        <option value="Like-new">Like-new</option>
+                                        <option value="Great">Great</option>
+                                        <option value="Tolarable">Tolarable</option>
                                     </select>
                                 </div>
                                 <div class="col-md-4 mb-3">

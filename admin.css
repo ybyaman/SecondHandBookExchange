@@ -1,0 +1,250 @@
+
+:root { 
+    --brand-color: #fd7e14; 
+}
+
+body { 
+    background-color: #f8f9fa; 
+    font-family: 'Poppins', sans-serif; 
+    padding-top: 80px; 
+}
+        
+/* Navbar */
+.navbar { 
+    background-color: #fff !important; 
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08); 
+    height: 70px; 
+}
+
+/* Logo rengini turuncuya zorluyoruz */
+.navbar-brand { 
+    color: var(--brand-color) !important; 
+    font-weight: 700; 
+    font-size: 1.5rem; 
+}
+        
+.nav-link-custom { 
+    color: #333; 
+    font-weight: 600; 
+    text-decoration: none; 
+    transition: 0.2s; 
+    display: flex; 
+    align-items: center; 
+}
+
+.nav-link-custom:hover { 
+    color: var(--brand-color); 
+}
+        
+/* Çıkış Butonu Stili */
+.btn-logout { 
+    background-color: #fff; 
+    color: #dc3545; 
+    border: 1px solid #dc3545; 
+    border-radius: 50px; 
+    padding: 5px 20px; 
+    font-weight: 600; 
+    text-decoration: none; 
+    transition: 0.2s; 
+    display: inline-flex; 
+    align-items: center; 
+}
+
+.btn-logout:hover { 
+    background-color: #dc3545; 
+    color: #fff; 
+}
+
+/* Admin Header */
+.admin-header { 
+    background: white; 
+    padding: 30px; 
+    border-radius: 12px; 
+    margin-bottom: 30px; 
+    border: none; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+}
+
+.admin-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #ffc107, #ff9800);
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+}
+
+/* Stats Cards */
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: 0.3s;
+    border-left: 5px solid transparent;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.stat-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.stat-label {
+    color: #6c757d;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.stat-number {
+    color: #212529;
+    font-weight: 700;
+    font-size: 2rem;
+    margin-top: 5px;
+}
+
+/* Books Section */
+.books-section {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.section-title {
+    color: #212529;
+    font-weight: 600;
+    font-size: 1.5rem;
+    border-bottom: 2px solid var(--brand-color);
+    padding-bottom: 15px;
+}
+
+/* Table Styling */
+.books-table {
+    margin-bottom: 0;
+}
+
+.table-header {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #495057;
+    border-top: 2px solid #dee2e6;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.table-header th {
+    padding: 15px;
+    border: none;
+}
+
+.books-table tbody tr {
+    border-bottom: 1px solid #dee2e6;
+    transition: 0.2s;
+}
+
+.books-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.books-table td {
+    padding: 15px;
+    vertical-align: middle;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 50px;
+    font-weight: 600;
+    padding: 8px 16px;
+    transition: 0.2s;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+}
+
+.btn-primary {
+    background-color: var(--brand-color);
+    border-color: var(--brand-color);
+}
+
+.btn-primary:hover {
+    background-color: #f06d00;
+    border-color: #f06d00;
+}
+
+/* Badge Styling */
+.badge {
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.bg-light {
+    background-color: #f8f9fa !important;
+}
+
+.bg-primary {
+    background-color: #0d6efd !important;
+}
+
+.bg-success {
+    background-color: #198754 !important;
+}
+
+.bg-info {
+    background-color: #0dcaf0 !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .admin-header {
+        padding: 20px;
+    }
+
+    .stat-card {
+        margin-bottom: 15px;
+    }
+
+    .books-section {
+        padding: 20px;
+        margin-top: 20px;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .books-table td {
+        font-size: 0.9rem;
+        padding: 10px;
+    }
+
+    .btn-sm {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+}

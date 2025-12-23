@@ -47,6 +47,27 @@ body {
     color: #fff; 
 }
 
+        /* Admin Button Stili */
+.btn-admin { 
+    background-color: #dc3545; 
+    color: #fff; 
+    border: none; 
+    border-radius: 50px; 
+    padding: 8px 20px; 
+    font-weight: 600; 
+    text-decoration: none; 
+    transition: 0.2s; 
+    display: inline-flex; 
+    align-items: center; 
+    font-size: 0.95rem;
+}
+
+.btn-admin:hover { 
+    background-color: #bd2130; 
+    color: #fff; 
+    text-decoration: none;
+}
+
         /* Profil Kartı */
 .profile-header { 
     background: white; 
